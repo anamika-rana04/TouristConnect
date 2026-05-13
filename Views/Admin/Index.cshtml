@@ -1,0 +1,158 @@
+@model TouristConnect.Models.AdminStatsViewModel
+
+@{
+    ViewData["Title"] = "Admin Analytics";
+}
+
+<div class="container mt-3 py-3">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold mb-0">Platform <span class="text-primary">Analytics</span></h1>
+            <p class="text-muted small">Real-time overview of users and activities</p>
+        </div>
+        <div class="bg-dark-surface p-3 rounded-lg shadow-sm border border-secondary">
+            <span class="text-muted small text-uppercase fw-bold d-block mb-1">Total Revenue</span>
+            <h3 class="fw-bold text-success mb-0">₹@Model.TotalRevenue.ToString("N2")</h3>
+        </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-4">
+            <div class="tc-card p-4 h-100">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="stats-icon bg-success text-white rounded-lg p-4 shadow-sm">
+                        <i class="bi bi-people-fill fs-1"></i>
+                    </div>
+                    <div>
+                        <h5 class="text-muted mb-1">Registered Users</h5>
+                        <h2 class="display-5 fw-bold mb-0">@Model.TotalUsers</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="tc-card p-4 h-100">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="stats-icon bg-primary text-white rounded-lg p-4 shadow-sm">
+                        <i class="bi bi-calendar2-check-fill fs-1"></i>
+                    </div>
+                    <div>
+                        <h5 class="text-muted mb-1">Total Bookings</h5>
+                        <h2 class="display-5 fw-bold mb-0">@Model.TotalBookings</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABS FOR DATA -->
+    <ul class="nav nav-pills mb-4 bg-dark-surface p-2 rounded-lg shadow-sm border border-secondary d-inline-flex" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill px-4" id="pills-users-tab" data-bs-toggle="pill" data-bs-target="#pills-users" type="button" role="tab">Users List</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4" id="pills-bookings-tab" data-bs-toggle="pill" data-bs-target="#pills-bookings" type="button" role="tab">Recent Bookings</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="pills-tabContent">
+        <!-- USERS TABLE -->
+        <div class="tab-pane fade show active" id="pills-users" role="tabpanel">
+            <div class="tc-card border-0">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-dark mb-0">
+                            <thead class="bg-dark-surface">
+                                <tr>
+                                    <th class="ps-4 py-3">User Name</th>
+                                    <th class="py-3">Email Address</th>
+                                    <th class="py-3">Registration Date</th>
+                                    <th class="py-3 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var user in Model.AllUsers)
+                                {
+                                    <tr>
+                                        <td class="ps-4 py-3 fw-bold">@user.Name</td>
+                                        <td class="py-3 text-white-50">@user.Email</td>
+                                        <td class="py-3">
+                                            <i class="bi bi-clock me-2 text-primary"></i>
+                                            @user.JoinDate.ToString("dd MMM yyyy, hh:mm tt")
+                                        </td>
+                                        <td class="py-3 text-center">
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">Active</span>
+                                        </td>
+                                    </tr>
+                                }
+                                @if (!Model.AllUsers.Any())
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center py-3 text-muted">No users registered yet.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOOKINGS TABLE -->
+        <div class="tab-pane fade" id="pills-bookings" role="tabpanel">
+            <div class="tc-card border-0">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-dark mb-0">
+                            <thead class="bg-dark-surface">
+                                <tr>
+                                    <th class="ps-4 py-3">Customer</th>
+                                    <th class="py-3">Service Name</th>
+                                    <th class="py-3">Booking Time</th>
+                                    <th class="py-3">Amount</th>
+                                    <th class="py-3 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var booking in Model.AllBookings)
+                                {
+                                    <tr>
+                                        <td class="ps-4 py-3 fw-bold">@booking.UserName</td>
+                                        <td class="py-3 text-white-50">@booking.ServiceName</td>
+                                        <td class="py-3">
+                                            <i class="bi bi-calendar3 me-2 text-primary"></i>
+                                            @booking.BookingDate.ToString("dd MMM yyyy, hh:mm tt")
+                                        </td>
+                                        <td class="py-3 fw-bold text-success">₹@booking.Amount.ToString("N0")</td>
+                                        <td class="py-3 text-center">
+                                            <span class="badge @(booking.Status == "Completed" ? "bg-success" : booking.Status == "Upcoming" ? "bg-primary" : "bg-warning") rounded-pill px-3">
+                                                @booking.Status
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                                @if (!Model.AllBookings.Any())
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center py-3 text-muted">No bookings made yet.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-success-subtle { background-color: rgba(40, 167, 69, 0.1) !important; }
+    .nav-pills .nav-link.active { background-color: var(--tc-primary) !important; color: white !important; }
+    .nav-pills .nav-link { color: var(--tc-gray-600); font-weight: 500; }
+    .table thead th { border-bottom: none; color: var(--tc-gray-600); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+    .table-dark { background-color: transparent !important; }
+    .table-hover tbody tr:hover { background-color: rgba(255,255,255,0.05) !important; color: white !important; }
+</style>
+

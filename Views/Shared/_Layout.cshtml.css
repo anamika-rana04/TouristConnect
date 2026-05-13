@@ -1,0 +1,25 @@
+/* Minimal layout specific styles */
+a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+.border-top {
+  border-top: 1px solid var(--tc-gray-200);
+}
+.border-bottom {
+  border-bottom: 1px solid var(--tc-gray-200);
+}
+
+.box-shadow {
+  box-shadow: var(--tc-shadow-sm);
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 40px; /* Reduced */
+}

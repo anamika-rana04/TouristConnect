@@ -1,0 +1,58 @@
+@model TouristConnect.Controllers.DashboardViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container py-3">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="tc-card">
+                <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-dark-surface">
+                    <h4 class="mb-0">Profile Information</h4>
+                    <a href="/Dashboard" class="btn btn-sm btn-outline-primary btn-tc">Back to Dashboard</a>
+                </div>
+                
+                <div class="p-3">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="bi bi-person-circle text-primary" style="font-size: 4rem;"></i>
+                        </div>
+                        <h3 class="mb-1">@Model.UserName</h3>
+                        <p class="text-muted small">Member since @Model.JoinDate.ToString("MMMM yyyy")</p>
+                    </div>
+
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Full Name</label>
+                                <input type="text" class="form-control" value="@Model.UserName" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Email Address</label>
+                                <input type="email" class="form-control bg-dark-surface" value="@Model.UserEmail" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Phone Number</label>
+                                <input type="tel" class="form-control" placeholder="Add your phone number" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Location</label>
+                                <input type="text" class="form-control" placeholder="City, Country" />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Bio</label>
+                                <textarea class="form-control" rows="2" placeholder="Tell us about yourself..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end mt-4">
+                            <button type="button" class="btn btn-primary btn-tc px-4">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

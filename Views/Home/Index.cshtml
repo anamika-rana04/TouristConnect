@@ -1,0 +1,165 @@
+
+@{
+    ViewData["Title"] = "Discover Rishikesh";
+}
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-3 fw-bold">Explore the Soul of Rishikesh</h1>
+                <p class="fs-5 mb-3 opacity-90">Where spirituality meets adventure. Plan your perfect getaway with verified hotels, expert guides, and sacred destinations.</p>
+                
+                <div class="d-flex justify-content-center gap-3">
+                    @if (Context.Session.GetInt32("UserId") != null)
+                    {
+                        <a href="/Dashboard/Index" class="btn btn-primary btn-tc shadow-lg">My Dashboard</a>
+                    }
+                    else
+                    {
+                        <a href="/Account/Login" class="btn btn-primary btn-tc shadow-lg">Start Your Journey</a>
+                        <a href="/Places" class="btn btn-outline-light btn-tc">Explore Places</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STATS SECTION -->
+<div class="container">
+    <div class="stats-container">
+        <div class="row text-center g-4">
+            <div class="col-md-3 stat-item">
+                <h3>50+</h3>
+                <p>Sacred Places</p>
+            </div>
+            <div class="col-md-3 stat-item">
+                <h3>100+</h3>
+                <p>Premium Hotels</p>
+            </div>
+            <div class="col-md-3 stat-item">
+                <h3>25+</h3>
+                <p>Expert Guides</p>
+            </div>
+            <div class="col-md-3 stat-item">
+                <h3>15K+</h3>
+                <p>Happy Travelers</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section class="py-4 mt-3">
+    <div class="container py-2">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Why Plan with TouristConnect?</h2>
+            <p class="text-muted">A seamless experience designed for modern travelers.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="tc-card p-3 text-center h-100">
+                    <div class="fs-1 text-primary mb-2">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4>Verified Quality</h4>
+                    <p class="text-muted small">Every hotel and guide on our platform is personally verified for your safety and comfort.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="tc-card p-3 text-center h-100">
+                    <div class="fs-1 text-primary mb-2">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
+                    <h4>Instant Booking</h4>
+                    <p class="text-muted small">Save time with our real-time availability and instant confirmation system.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="tc-card p-3 text-center h-100">
+                    <div class="fs-1 text-primary mb-2">
+                        <i class="bi bi-chat-heart"></i>
+                    </div>
+                    <h4>Local Expertise</h4>
+                    <p class="text-muted small">Get insider tips and discover hidden spots only locals know about.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED SECTION -->
+<section class="py-4 bg-dark-surface">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <div class="tc-card border-0 shadow-lg overflow-hidden">
+                    <img src="/images/home.jpg" class="img-fluid" alt="Rishikesh Panorama" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h2 class="display-6 mb-3">The Yoga Capital of the World</h2>
+                <p class="text-muted mb-3">
+                    Rishikesh isn't just a destination; it's a feeling. From the serene Ganga Aarti at Triveni Ghat to the adrenaline-pumping white water rafting, every moment here is a memory in the making.
+                </p>
+                <ul class="list-unstyled mb-3">
+                    <li class="mb-1"><i class="bi bi-check2-circle text-primary me-2"></i> Sacred Temples & Ashrams</li>
+                    <li class="mb-1"><i class="bi bi-check2-circle text-primary me-2"></i> World-class Yoga Retreats</li>
+                    <li class="mb-1"><i class="bi bi-check2-circle text-primary me-2"></i> Adventure Sports Hub</li>
+                </ul>
+                <a href="/Places" class="btn btn-primary btn-tc">Explore Rishikesh</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="py-4">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Ready to Explore?</h2>
+            <p class="text-muted">Select a category to start planning your trip.</p>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <a href="/Places" class="tc-card d-block text-center p-4 text-decoration-none">
+                    <i class="bi bi-map fs-1 text-primary"></i>
+                    <h5 class="mt-2">Sacred Places</h5>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="/Hotels" class="tc-card d-block text-center p-4 text-decoration-none">
+                    <i class="bi bi-building fs-1 text-primary"></i>
+                    <h5 class="mt-2">Luxury Hotels</h5>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="/Guides" class="tc-card d-block text-center p-4 text-decoration-none">
+                    <i class="bi bi-people fs-1 text-primary"></i>
+                    <h5 class="mt-2">Expert Guides</h5>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="py-4 mb-4">
+    <div class="container">
+        <div class="bg-primary p-4 rounded-lg text-center text-white shadow-lg" style="border-radius: var(--tc-radius-lg);">
+            <h2 class="display-6 fw-bold mb-2">Your Journey Starts Here</h2>
+            <p class="opacity-75 mb-3">Join thousands of travelers who have found peace and adventure in Rishikesh.</p>
+            @if (Context.Session.GetInt32("UserId") == null)
+            {
+                <a href="/Account/Login" class="btn btn-light btn-tc px-4 text-primary fw-bold">Join TouristConnect</a>
+            }
+            else
+            {
+                <a href="/Places" class="btn btn-light btn-tc px-4 text-primary fw-bold">Plan Your Trip</a>
+            }
+        </div>
+    </div>
+</section>
+

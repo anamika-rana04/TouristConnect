@@ -1,0 +1,49 @@
+@model IEnumerable<TouristConnect.Models.Place>
+
+@{
+    ViewData["Title"] = "My Explorations";
+}
+
+<div class="container mt-3">
+    <div class="tc-card mb-4">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-dark-surface">
+            <h4 class="mb-0">Explored Places</h4>
+            <a href="/Dashboard" class="btn btn-sm btn-outline-primary btn-tc">Back to Dashboard</a>
+        </div>
+        
+        <div class="p-4">
+            @if (Model.Any())
+            {
+                <div class="row">
+                    @foreach (var place in Model)
+                    {
+                        <div class="col-md-4 mb-4">
+                            <div class="tc-card h-100">
+                                <img src="@(string.IsNullOrEmpty(place.ImageUrl) ? Url.Content("~/images/home.jpg") : (place.ImageUrl.StartsWith("http") ? place.ImageUrl : Url.Content("~" + place.ImageUrl)))" 
+                                     class="tc-card-img" alt="@place.Name" 
+                                     onerror="this.src='@Url.Content("~/images/home.jpg")'">
+                                <div class="card-body">
+                                    <h5 class="fw-bold mb-2">@place.Name</h5>
+                                    <p class="small text-muted mb-3">@place.Description</p>
+                                    <span class="tc-badge">@place.Category</span>
+                                </div>
+                                <div class="p-3 border-top bg-dark-surface">
+                                    <small class="text-muted">Visited: @(place.VisitDate?.ToString("dd MMM yyyy") ?? "Recently")</small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-geo-alt display-1 text-muted mb-4 d-block"></i>
+                    <p class="fs-5">Start your journey and explore Rishikesh!</p>
+                    <a href="/Places" class="btn btn-primary btn-tc mt-2">Discover Places</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,82 @@
+<div class="container py-3">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <!-- Receipt Card -->
+            <div id="printableReceipt" class="tc-card overflow-hidden">
+                <div class="bg-tc-success text-white text-center py-4" style="background-color: var(--tc-success);">
+                    <i class="bi bi-check-circle-fill fs-1 mb-2 d-block"></i>
+                    <h2 class="fw-bold mb-0 text-white">Booking Confirmed!</h2>
+                    <p class="mb-0 opacity-75">Thank you for choosing TouristConnect</p>
+                </div>
+                
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                        <h4 class="text-primary fw-bold mb-0">Receipt Details</h4>
+                        <span class="text-muted small">ID: #TC-@(new Random().Next(1000, 9999))</span>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-sm-6">
+                            <p class="text-muted small text-uppercase fw-bold mb-1">Customer Name</p>
+                            <h5 class="fw-semibold">@ViewBag.CustomerName</h5>
+                        </div>
+                        <div class="col-sm-6 text-sm-end">
+                            <p class="text-muted small text-uppercase fw-bold mb-1">Booking Date</p>
+                            <h5 class="fw-semibold">@ViewBag.Date</h5>
+                        </div>
+                    </div>
+
+                    <div class="bg-dark-surface rounded-lg p-4 mb-4 border">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <p class="text-muted small text-uppercase fw-bold mb-0">Service Category</p>
+                                <span class="tc-badge text-capitalize">@ViewBag.Type</span>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0 text-dark fw-bold">@ViewBag.Name</h5>
+                            <h4 class="mb-0 text-primary fw-bold">₹@ViewBag.Price</h4>
+                        </div>
+                    </div>
+
+                    <div class="text-center pt-3 mt-4 border-top">
+                        <p class="text-muted small mb-0">A confirmation email has been sent to your registered address.</p>
+                        <p class="text-muted small fw-bold mt-2">Team TouristConnect</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons (Hidden during print) -->
+            <div class="d-flex justify-content-center gap-3 mt-4 no-print">
+                <button onclick="window.print()" class="btn btn-primary btn-tc px-4">
+                    <i class="bi bi-printer-fill me-2"></i> Print Receipt
+                </button>
+                <a href="/" class="btn btn-outline-secondary btn-tc px-4">
+                    <i class="bi bi-house-door-fill me-2"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@media print {
+        .no-print, .navbar, footer {
+            display: none !important;
+        }
+        .container {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .card {
+            box-shadow: none !important;
+            border: 1px solid #ddd !important;
+        }
+        body {
+            background-color: white !important;
+        }
+    }
+</style>
+

@@ -1,0 +1,66 @@
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container py-3">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="tc-card overflow-hidden">
+                <div class="bg-tc-success text-white text-center py-4" style="background-color: var(--tc-success);">
+                    <i class="bi bi-person-plus-fill fs-1 mb-2 d-block"></i>
+                    <h2 class="fw-bold mb-0 text-white">Join Us</h2>
+                    <p class="opacity-75 small mb-0">Create your account to start exploring</p>
+                </div>
+                <div class="card-body p-4">
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger border-0 shadow-sm" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+                        </div>
+                    }
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <form method="post" class="border-0 p-0 shadow-none">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="fullName" class="form-control" id="nameInput" placeholder="Full Name" required />
+                            <label for="nameInput">Full Name</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="email" name="email" class="form-control" id="emailInput" placeholder="name@example.com" required />
+                            <label for="emailInput">Email address</label>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input type="password" name="password" class="form-control" id="passwordInput" placeholder="Password" required />
+                                    <label for="passwordInput">Password</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input type="password" name="confirmPassword" class="form-control" id="confirmInput" placeholder="Confirm" required />
+                                    <label for="confirmInput">Confirm Password</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary btn-tc">Create Account</button>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <p class="text-muted small">
+                                Already have an account?
+                                <a href="/Account/Login" class="text-primary fw-bold">Login here</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

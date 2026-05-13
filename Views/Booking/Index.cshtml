@@ -1,0 +1,51 @@
+
+@{
+    var type = ViewBag.Type;
+    var name = ViewBag.Name;
+    var price = ViewBag.Price;
+}
+
+<div class="container py-3">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="tc-card overflow-hidden">
+                <div class="bg-primary text-white py-3">
+                    <h3 class="mb-0 text-center text-white">Confirm Your Booking</h3>
+                </div>
+                <div class="card-body p-3">
+                    <div class="bg-dark-surface p-3 rounded mb-4 border-start border-primary border-4">
+                        <h5 class="mb-2">Selection Summary</h5>
+                        <p class="mb-1"><strong>Category:</strong> <span class="text-capitalize">@type</span></p>
+                        <p class="mb-1"><strong>Service:</strong> @name</p>
+                        <p class="mb-0"><strong>Price:</strong> <span class="text-primary fw-bold">₹@price</span></p>
+                    </div>
+
+                    <form method="post" action="/Booking/Confirm" class="border-0 p-0 shadow-none">
+                        <input type="hidden" name="type" value="@type" />
+                        <input type="hidden" name="name" value="@name" />
+                        <input type="hidden" name="price" value="@price" />
+
+                        <div class="form-floating mb-3">
+                            <input type="text" name="customerName" class="form-control" id="customerName" placeholder="Your Name" required />
+                            <label for="customerName">Your Full Name</label>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input type="date" name="date" class="form-control" id="bookingDate" required />
+                            <label for="bookingDate">Preferred Date</label>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-tc">Confirm & Proceed</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="bg-dark-surface text-center py-2 border-top">
+                    <a href="javascript:history.back()" class="text-muted small">Go back and change selection</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
